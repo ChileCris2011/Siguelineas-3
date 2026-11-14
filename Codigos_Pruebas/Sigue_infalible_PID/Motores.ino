@@ -11,7 +11,7 @@ void inicializarMotores(){
   ledcAttachPin(PWMA, 1);
 }
 
-void Motoriz(int value) {
+void Motorde(int value) {
   if ( value >= 0 ) {
     digitalWrite(BIN1, HIGH);
     digitalWrite(BIN2, LOW);
@@ -23,7 +23,7 @@ void Motoriz(int value) {
   ledcWrite(0, value);
 }
 // Función accionamiento motor derecho
-void Motorde(int value) {
+void Motoriz(int value) {
   if ( value >= 0 ) {
     digitalWrite(AIN1, HIGH);
     digitalWrite(AIN2, LOW);
