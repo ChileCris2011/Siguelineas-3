@@ -7,7 +7,7 @@ void PID(uint16_t position) {
   int output = (Kp * error) + (Ki * integral) + (Kd * derivative);
   lastError = error;
 
-  int vIzq = constrain(velocidadBase + output, 0, 255);
-  int vDer = constrain(velocidadBase - output, 0, 255);
+  int vIzq = constrain(80 + output, -126, 180);
+  int vDer = constrain(81 - output, -126, 180);
   Motor(vIzq, vDer);
 }

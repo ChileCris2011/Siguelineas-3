@@ -1,6 +1,6 @@
 void laser() {
   actualizarLasers();
-  if (laser3 <= 90 && obs < 1) {
+  if (laser2 <= 90 && obs < 1) {
     Motor(0, 0);
     delay(50);
     Motor(-80, -80);
@@ -10,7 +10,7 @@ void laser() {
     Motor(0, 0);
     delay(50);
     actualizarLasers();
-    if (laser3 > 95) {
+    if (laser2 > 95) {
       Serial.println("Falso positivo");
       return;
     }

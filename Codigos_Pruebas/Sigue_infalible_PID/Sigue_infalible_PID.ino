@@ -85,7 +85,7 @@ void setup() {
   calibracionGiroscopio();
 }
 
-float Kp = 0.5, Ki = 0.0, Kd = 0.5;
+float Kp = 0.05, Ki = 0.0, Kd = 2;
 
 void loop() {
   qtr.read(sensorValues);

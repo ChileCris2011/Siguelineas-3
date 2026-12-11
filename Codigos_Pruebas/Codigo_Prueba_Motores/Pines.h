@@ -1,6 +1,7 @@
+
 // Pines motores
-#define AIN1 17
-#define AIN2 16
+#define AIN1 16
+#define AIN2 17
 #define PWMA 4
 #define BIN1 5
 #define BIN2 18

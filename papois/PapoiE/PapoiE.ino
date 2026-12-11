@@ -86,7 +86,10 @@ void setup() {
 }
 
 void loop() {
-  mpu.update();
-  seguidor();
-  laser();
+ // mpu.update();
+  //seguidor();
+  //laser();
+Serial.print("Distancia: ");
+Serial.print(laser2);
+
 }

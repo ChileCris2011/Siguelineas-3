@@ -10,5 +10,5 @@ void setup() {
   }
 }
 void loop() {
-  Motor(82, 50);
+  Motor(80, 81);
 }

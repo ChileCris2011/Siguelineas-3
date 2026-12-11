@@ -53,13 +53,14 @@ QTRSensors qtr;
 Adafruit_VL53L0X lox = Adafruit_VL53L0X();
 
 // ----------------- PID (modo normal)
-float Kp = 0.25, Ki = 0.0, Kd = 1;
+//float Kp = 0.05, Ki = 0.0, Kd = 2;
+float Kp = 1.25, Ki = 2000.0, Kd = 0.0003;
 float lastError = 0, integral = 0;
 int umbral = 4000;
-const int velocidadBaseIzq = 108;
-const int velocidadBaseDer = 108;
+const int velocidadBaseIzq = 80;
+const int velocidadBaseDer = 81;
 
-const int delayBase = 188;
+const int delayBase = 321;
 const int restaBase = 40;
 const int baseGiros = 100;
 const int deteccionBase = 45;
@@ -384,6 +385,13 @@ void evaluarCruce() {
 
   // --- INTERSECCIÓN COMPLETA (ambos lados) ---
   if (vioIzq && vioDer) {
+    qtr.read(sensorValues);
+    if (sensorValues[0] > 4000 && (sensorValues[3] < 4000 || sensorValues[4] < 4000) && sensorValues[7] > 4000) {
+      SerialBT.println("B/N");
+      Motor(0, 0);
+      delay(500);  // Se detiene
+      while (true) { digitalWrite(2, HIGH); }
+    }
     if (!hayLineaFinal) {  // Si no hay linea delante
 
       /*
@@ -415,9 +423,15 @@ void evaluarCruce() {
         // Ejecutar el giro
         Motor(velocidadBaseIzq - restaBase, velocidadBaseDer - restaBase);
         delay(delayBase);
-        if (dir == 1) girar(1);
-        else girar(0);
+        Motor(0, 0);
+        delay(200);
+        giroSal(dir);
+        Motor(0, 0);
+        delay(200);
+        giroWhile(dir);
 
+        lastError = 0;
+        integral = 0;
         forzarProximaSemi = true;  // Forzar la salida (En una semi (90°) con línea delante)
         lastMark = 4;
         return;
